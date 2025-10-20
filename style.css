@@ -1,0 +1,89 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark {
+    background-color: #333;
+    color: #fff;
+}
+header {
+    margin-bottom: 20px;
+}
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+.card {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px 0;
+    display: inline-block;
+    width: 200px;
+    position: relative;
+}
+body.dark .card {
+    border-color: #666;
+}
+.delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.move-btn {
+    position: absolute;
+    top: 5px;
+    right: 30px;
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    width: 400px;
+}
+body.dark #popup {
+    background: #444;
+    color: #fff;
+}
+#popup form {
+    display: flex;
+    flex-direction: column;
+}
+#popup input {
+    margin: 5px 0;
+    padding: 5px;
+    width: calc(100% - 10px);
+}
+#popup button {
+    margin-top: 10px;
+    width: 100%;
+}
+#popup button:hover {
+    background-color: red;
+    color: white;
+}
+#closePopup {
+    margin-top: 10px;
+    width: 100%;
+}
+#closePopup:hover {
+    background-color: red;
+    color: white;
+}

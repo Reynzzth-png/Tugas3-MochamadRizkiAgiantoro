@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 3 Praktikum Pemogramann</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Demo Proses JavaScript</h1>
+        <button id="darkModeBtn">🌙Mode Malam</button>
+        <button id="addCardBtn">+ Tambah Card</button>
+        <button id="popupBtn">Tampilkan Form</button>
+        <button id="komBtn">Cari KOM Mahasiswa</button>
+    </header>
+    <section id="cardsContainer">
+        <div class="card">
+            <p>Card 1</p>
+            <p>Ini card ke-1</p>
+            <button class="move-btn">→</button>
+            <button class="delete-btn">×</button>
+        </div>
+        <div class="card">
+            <p>Card 2</p>
+            <p>Ini card ke-2</p>
+            <button class="delete-btn">×</button>
+        </div>
+        <div class="card">
+            <p>Card 3</p>
+            <p>Ini card ke-3</p>
+            <button class="delete-btn">×</button>
+        </div>
+        <div class="card">
+            <p>Card 4</p>
+            <p>Ini card ke-4</p>
+            <button class="delete-btn">×</button>
+        </div>
+    </section>
+    <div id="popup">
+        <h2>Form Data</h2>
+        <form id="popupForm">
+            <label for="name">Nama:</label>
+            <input type="text" id="name" name="name">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <button type="submit">Submit</button>
+        </form>
+        <button id="closePopup">Tutup</button>
+    </div>
+
+    <script>
+        let cardIndex = 1;
+
+        const darkModeBtn = document.getElementById('darkModeBtn');
+        darkModeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            if (document.body.classList.contains('dark')) {
+                darkModeBtn.textContent = '☀️Mode Pagi';
+            } else {
+                darkModeBtn.textContent = '🌙Mode Malam';
+            }
+        });
+
+        const addCardBtn = document.getElementById('addCardBtn');
+        const cardsContainer = document.getElementById('cardsContainer');
+        addCardBtn.addEventListener('click', () => {
+            const existingCards = cardsContainer.querySelectorAll('.card').length;
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <p>Card ${existingCards + 1}</p>
+                <p>Ini card ke-${existingCards + 1}</p>
+                <button class="delete-btn">×</button>
+            `;
+            card.querySelector('.delete-btn').addEventListener('click', () => {
+                cardsContainer.removeChild(card);
+            });
+            cardsContainer.appendChild(card);
+        });
+
+        // Delete existing cards
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.target.parentElement.remove();
+            });
+        });
+
+        // Popup Form
+        const popupBtn = document.getElementById('popupBtn');
+        const popup = document.getElementById('popup');
+        const closePopup = document.getElementById('closePopup');
+        const popupForm = document.getElementById('popupForm');
+
+        popupBtn.addEventListener('click', () => {
+            popup.style.display = 'block';
+        });
+
+        closePopup.addEventListener('click', () => {
+            popup.style.display = 'none';
+        });
+
+        popupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Form submitted!');
+            popup.style.display = 'none';
+        });
+
+        // Baca KOM
+        const komBtn = document.getElementById('komBtn');
+        komBtn.addEventListener('click', () => {
+            const nim = prompt('Masukkan NIM mahasiswa TI:');
+            if (nim) {
+                let kom;
+                if (nim.startsWith('250')) {
+                    kom = 'KOM A';
+                } else if (nim.startsWith('251')) {
+                    kom = 'KOM B';
+                } else if (nim.startsWith('252')) {
+                    kom = 'KOM C';
+                } else {
+                    kom = 'Tidak dikenal atau bukan prodi TI';
+                }
+                alert(`NIM ${nim} berada di ${kom}`);
+            }
+        });
+    </script>
+</body>
+</html>
